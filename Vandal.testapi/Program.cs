@@ -1,16 +1,17 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using Vandal.SDK;
 using Vandal.testapi;
-using Vandal.testapi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<VandalDBContext>(options =>
+builder.Services.AddScoped<RequestTrace>();
+builder.Services.AddScoped<VandalQueryInterceptor>();
+builder.Services.AddDbContext<VandalDBContext>((sp, options) =>
 {
     options.UseSqlite("Data Source=vandal.db");
-    options.AddInterceptors(new VandalQueryInterceptor());
+    options.AddInterceptors(sp.GetRequiredService<VandalQueryInterceptor>());
 });
 var app = builder.Build();
 
