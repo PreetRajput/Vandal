@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Vandal.SDK/Vandal.SDK.csproj" />
+  <Project Path="Vandal.testapi/Vandal.testapi.csproj" />
+</Solution>

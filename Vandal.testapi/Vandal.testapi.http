@@ -1,0 +1,6 @@
+@Vandal.testapi_HostAddress = http://localhost:5147
+
+GET {{Vandal.testapi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
