@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Vandal.CLI/Vandal.CLI.csproj" Id="4d2b101b-d3cf-4bfe-a4e5-df14fbd726cc" />
   <Project Path="Vandal.SDK/Vandal.SDK.csproj" />
   <Project Path="Vandal.testapi/Vandal.testapi.csproj" />
 </Solution>

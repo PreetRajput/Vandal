@@ -1,0 +1,1 @@
+{"Method":"GET","Endpoint":"/api/Test","StatusCode":200,"DurationMs":2773,"Queries":[{"Sql":"SELECT \u0022p\u0022.\u0022Id\u0022, \u0022p\u0022.\u0022Name\u0022\r\nFROM \u0022Products\u0022 AS \u0022p\u0022","DurationMs":44.4164}]}
