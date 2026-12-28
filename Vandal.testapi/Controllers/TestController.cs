@@ -19,7 +19,15 @@ public class TestController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Product>>> GetProductsAsync()
     {
-        var products = await _context.Products.AsNoTracking().ToListAsync();
+        var products = await _context.Products.ToListAsync();
+
+        foreach (var product in products)
+        {
+            await _context.Products
+                .Where(p => p.Id == product.Id)
+                .ToListAsync();
+        }
+
         return Ok(products);
     }
     [HttpPost]

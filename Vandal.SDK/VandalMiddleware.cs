@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using Vandal.SDK;
+using Vandal.SDK.Interfaces;
 using Vandal.SDK.Models;
 
 public class VandalMiddleware
@@ -13,7 +14,7 @@ public class VandalMiddleware
         _next = next;
     }
 
-    public async Task InvokeAsync(HttpContext context, RequestTrace _trace)
+    public async Task InvokeAsync(HttpContext context, RequestTrace _trace, IRequestExecutionStore executionStore)
     {
         var stopwatch = Stopwatch.StartNew();
 
@@ -29,13 +30,7 @@ public class VandalMiddleware
             DurationMs = stopwatch.ElapsedMilliseconds,
             Queries = _trace.Queries
         };
-        Directory.CreateDirectory("vandal-traces");
-
-        var json = JsonSerializer.Serialize(execution,
-            new JsonSerializerOptions { WriteIndented = true });
-
-        await File.WriteAllTextAsync(
-            $"vandal-traces/{Guid.NewGuid()}.json", json);
+        executionStore.SaveAsync(execution).Wait();
 
         Console.WriteLine(
             $"{context.Request.Method} " +
